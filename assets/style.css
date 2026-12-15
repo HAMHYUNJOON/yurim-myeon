@@ -899,6 +899,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 /* 홈 창업문의 팝업 */
 .promo .modal__panel { position: relative; max-width: 480px; }
+.promo__logo { display: block; height: 56px; width: auto; margin: 0 auto; }
 .promo__eyebrow { margin-top: 18px; text-align: center; font-family: var(--f-accent); font-size: 13px; letter-spacing: .3em; color: var(--c-gold); }
 .promo .modal__title { margin-top: 8px; font-size: 26px; line-height: 1.45; }
 .promo .modal__text { line-height: 1.7; }
