@@ -464,13 +464,13 @@ h1, h2, h3, h4, p { margin: 0; }
    9. 브랜드 철학
    -------------------------------------------------------------------------- */
 .philosophy {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
   border-top: 1px solid var(--c-line-strong);
 }
 .philosophy__item {
-  padding: 44px 36px 8px 0;
+  padding: 44px 28px 8px 0;
 }
-.philosophy__item + .philosophy__item { padding-left: 36px; border-left: 1px solid var(--c-line); }
+.philosophy__item + .philosophy__item { padding-left: 28px; border-left: 1px solid var(--c-line); }
 .philosophy__num {
   font-family: var(--f-accent);
   font-size: 44px; line-height: 1;
