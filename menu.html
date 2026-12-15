@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>메뉴 안내 | 유림면 · Since 1960</title>
+  <meta name="description" content="유림면 메뉴 9종. 100% 봉평 메밀국수, 비빔메밀, 온메밀, 곤드레메밀, 냄비국수, 돌냄비, 비빔국수, 수제돈까스, 만두.">
+  <meta name="theme-color" content="#3E2C20">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+  <div id="site-header" data-variant="solid"></div>
+
+  <main id="main">
+
+    <section class="page-hero" data-watermark="蕎麥">
+      <div class="container">
+        <ol class="breadcrumb" aria-label="현재 위치"><li><a href="index.html">홈</a></li><li aria-current="page">메뉴 안내</li></ol>
+        <h1 class="page-hero__title reveal">메뉴 안내</h1>
+        <p class="page-hero__desc reveal" style="--delay:.15s">100% 국내산 강원도 봉평 메밀과 60년 노하우로 빚은 유림면의 메뉴 9종입니다.</p>
+      </div>
+    </section>
+
+    <!-- ============ 메뉴 필터 + 카드 그리드 ============ -->
+    <section class="section" aria-labelledby="menu-title">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <span class="eyebrow">MENU</span>
+          <h2 class="section-title" id="menu-title">유림면 메뉴</h2>
+        </div>
+
+        <div class="filter-tabs" role="tablist" aria-label="메뉴 카테고리">
+          <button class="filter-tab" type="button" role="tab" data-filter="all" aria-selected="true" aria-controls="menu-list">전체</button>
+          <button class="filter-tab" type="button" role="tab" data-filter="cold" aria-selected="false" aria-controls="menu-list" tabindex="-1">시원한</button>
+          <button class="filter-tab" type="button" role="tab" data-filter="hot" aria-selected="false" aria-controls="menu-list" tabindex="-1">따뜻한</button>
+          <button class="filter-tab" type="button" role="tab" data-filter="side" aria-selected="false" aria-controls="menu-list" tabindex="-1">별미</button>
+        </div>
+        <p class="filter-status" id="filter-status" aria-live="polite"></p>
+
+        <div class="menu-grid" id="menu-list" role="tabpanel">
+
+          <!-- 01 메밀국수 -->
+          <article class="menu-card reveal" data-category="cold">
+            <div class="img-slot" data-label="메밀국수">
+              <img src="assets/images/menu-01.webp" alt="메밀국수" loading="lazy" onerror="this.parentNode.classList.add('is-empty')">
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta"><span class="menu-card__no">No.01</span><span class="menu-card__tag">대표 · 시원</span></div>
+              <h3 class="menu-card__name">메밀국수</h3>
+              <p class="menu-card__desc">시원한 유림면 특제간장 육수에 파, 무즙, 겨자를 곁들여 찍어먹는 100% 봉평 메밀국수</p>
+              <p class="menu-card__point"><span>100% 봉평 메밀</span><span>특제간장 육수</span></p>
+            </div>
+          </article>
+
+          <!-- 02 냄비국수 -->
+          <article class="menu-card reveal" data-category="hot">
+            <div class="img-slot" data-label="냄비국수">
+              <img src="assets/images/menu-02.webp" alt="냄비국수" loading="lazy" onerror="this.parentNode.classList.add('is-empty')">
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta"><span class="menu-card__no">No.02</span><span class="menu-card__tag">따뜻한</span></div>
+              <h3 class="menu-card__name">냄비국수</h3>
+              <p class="menu-card__desc">60년 노하우의 부드럽고 소화가 잘 되는 가락국수면과 유림면 특제 육수로 끓인 깔끔한 냄비국수(우동)</p>
+              <p class="menu-card__point"><span>가락국수면</span><span>특제 육수</span></p>
+            </div>
+          </article>
+
+          <!-- 03 비빔메밀 -->
+          <article class="menu-card reveal" data-category="cold">
+            <div class="img-slot" data-label="비빔메밀">
+              <img src="assets/images/menu-03.webp" alt="비빔메밀" loading="lazy" onerror="this.parentNode.classList.add('is-empty')">
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta"><span class="menu-card__no">No.03</span><span class="menu-card__tag">매콤 · 시원</span></div>
+              <h3 class="menu-card__name">비빔메밀</h3>
+              <p class="menu-card__desc">국내산 영광 고추가루를 이용하여 달인 특제비빔 약고추장과 고명을 곁들인 매콤 달콤 비빔메밀</p>
+              <p class="menu-card__point"><span>영광 고추가루</span><span>특제비빔 약고추장</span></p>
+            </div>
+          </article>
+
+          <!-- 04 비빔국수 -->
+          <article class="menu-card reveal" data-category="cold">
+            <div class="img-slot" data-label="비빔국수">
+              <img src="assets/images/menu-04.jpg" alt="비빔국수" loading="lazy" onerror="this.parentNode.classList.add('is-empty')">
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta"><span class="menu-card__no">No.04</span><span class="menu-card__tag">매콤 · 시원</span></div>
+              <h3 class="menu-card__name">비빔국수</h3>
+              <p class="menu-card__desc">국내산 영광 고추가루를 이용하여 달인 특제비빔 약고추장과 고명을 곁들인 매콤 달콤 비빔국수</p>
+              <p class="menu-card__point"><span>영광 고추가루</span><span>특제비빔 약고추장</span></p>
+            </div>
+          </article>
+
+          <!-- 05 온메밀 -->
+          <article class="menu-card reveal" data-category="hot">
+            <div class="img-slot" data-label="온메밀">
+              <img src="assets/images/menu-05.webp" alt="온메밀" loading="lazy" onerror="this.parentNode.classList.add('is-empty')">
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta"><span class="menu-card__no">No.05</span><span class="menu-card__tag">따뜻한</span></div>
+              <h3 class="menu-card__name">온메밀 <span class="menu-card__season">(동절기메뉴)</span></h3>
+              <p class="menu-card__desc">100% 봉평 메밀면과 유림면 특제육수를 이용한 따뜻한 메밀국수</p>
+              <p class="menu-card__point"><span>100% 봉평 메밀</span><span>특제육수</span></p>
+            </div>
+          </article>
+
+          <!-- 06 돌냄비 -->
+          <article class="menu-card reveal" data-category="hot">
+            <div class="img-slot" data-label="돌냄비">
+              <img src="assets/images/menu-06.webp" alt="돌냄비" loading="lazy" onerror="this.parentNode.classList.add('is-empty')">
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta"><span class="menu-card__no">No.06</span><span class="menu-card__tag">따뜻한</span></div>
+              <h3 class="menu-card__name">돌냄비 <span class="menu-card__season">(동절기메뉴)</span></h3>
+              <p class="menu-card__desc">가락국수면과 새우, 은행, 대추 등 재료를 더해 진한 육수맛을 즐길 수 있는 돌냄비(우동)</p>
+              <p class="menu-card__point"><span>새우 · 은행 · 대추 등</span><span>진한 육수</span></p>
+            </div>
+          </article>
+
+          <!-- 07 수제돈까스 -->
+          <article class="menu-card reveal" data-category="side">
+            <div class="img-slot" data-label="수제돈까스">
+              <img src="assets/images/menu-07.webp" alt="수제돈까스" loading="lazy" onerror="this.parentNode.classList.add('is-empty')">
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta"><span class="menu-card__no">No.07</span><span class="menu-card__tag">별미</span></div>
+              <h3 class="menu-card__name">수제돈까스</h3>
+              <p class="menu-card__desc">100% 국내산 프리미엄 등심을 바삭하게 튀겨내고 유림면의 노하우로 푹 끓여낸 특제소스를 부어 만든 전통 수제 경양식 돈까스</p>
+              <p class="menu-card__point"><span>국내산 등심</span><span>경양식 특제소스</span></p>
+            </div>
+          </article>
+
+          <!-- 08 곤드레메밀 -->
+          <article class="menu-card reveal" data-category="cold">
+            <div class="img-slot" data-label="곤드레메밀">
+              <img src="assets/images/menu-08.webp" alt="곤드레메밀" loading="lazy" onerror="this.parentNode.classList.add('is-empty')">
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta"><span class="menu-card__no">No.08</span><span class="menu-card__tag">향긋 · 시원</span></div>
+              <h3 class="menu-card__name">곤드레메밀</h3>
+              <p class="menu-card__desc">향긋한 곤드레와 구수한 들기름이 어우러진 유림면 특제 간장소스를 곁들인 곤드레 메밀국수</p>
+              <p class="menu-card__point"><span>곤드레 · 들기름</span><span>특제 간장소스</span></p>
+            </div>
+          </article>
+
+          <!-- 09 만두 -->
+          <article class="menu-card reveal" data-category="side">
+            <div class="img-slot" data-label="만두">
+              <img src="assets/images/menu-09.webp" alt="만두" loading="lazy" onerror="this.parentNode.classList.add('is-empty')">
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta"><span class="menu-card__no">No.09</span><span class="menu-card__tag">별미</span></div>
+              <h3 class="menu-card__name">만두</h3>
+              <p class="menu-card__desc">매콤하고 향긋한 미나리장을 곁들여 먹는 육즙 가득 속이 꽉 찬 만두</p>
+              <p class="menu-card__point"><span>미나리장</span><span>육즙 가득</span></p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 맛의 고집 ============ -->
+    <section class="section section--dark" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">CRAFT</span>
+          <h2 class="section-title" id="process-title">한 그릇을 만드는 네 가지 고집</h2>
+          <p class="section-desc">메밀 본연의 맛을 살리기 위해 60년 동안 지켜 온 원칙입니다.</p>
+        </div>
+        <ol class="process">
+          <li class="process__step reveal">
+            <h3 class="process__title">봉평 메밀 100%</h3>
+            <p class="process__text">서울 3대 메밀 면집 중 유일하게 100% 국내산 강원도 봉평 메밀만 사용합니다.</p>
+          </li>
+          <li class="process__step reveal" style="--delay:.1s">
+            <h3 class="process__title">천일염 반죽</h3>
+            <p class="process__text">3년 묵은 신안 비금도산 천일염으로 반죽해 메밀의 구수함을 끌어올립니다.</p>
+          </li>
+          <li class="process__step reveal" style="--delay:.2s">
+            <h3 class="process__title">글루텐 최소화 공정</h3>
+            <p class="process__text">60년 노하우와 글루텐 형성 최소화 공정으로 부드럽게 끊기는 식감을 살립니다.</p>
+          </li>
+          <li class="process__step reveal" style="--delay:.3s">
+            <h3 class="process__title">비법 육수 · 소스</h3>
+            <p class="process__text">유림면 특제간장 육수와 60년 전통 비법 특제 비빔소스로 한 그릇을 완성합니다.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 원산지 표시 ============ -->
+    <section class="section" aria-labelledby="origin-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">ORIGIN</span>
+          <h2 class="section-title" id="origin-title">원산지 안내</h2>
+          <p class="section-desc">유림면은 정직한 재료에서 맛이 시작된다고 믿습니다.</p>
+        </div>
+        <div class="reveal" style="overflow-x:auto">
+          <table class="origin-table">
+            <caption class="sr-only">유림면 주요 식재료 원산지</caption>
+            <tbody>
+              <tr><th scope="row">메밀</th><td><strong>국내산</strong> 강원도 봉평 (100%)</td></tr>
+              <tr><th scope="row">천일염</th><td><strong>국내산</strong> 전라남도 신안군 비금도 (3년 숙성)</td></tr>
+              <tr><th scope="row">고춧가루</th><td><strong>국내산</strong> 전라남도 영광</td></tr>
+              <tr><th scope="row">돼지고기 (수제돈까스 등심)</th><td><strong>국내산</strong> (100%)</td></tr>
+              <!-- [입력 필요] 만두 속 재료, 쌀, 기타 식재료 원산지를 매장 표시 기준에 맞춰 추가해 주세요. -->
+              <tr><th scope="row">기타 식재료</th><td><em class="placeholder-text">[매장 원산지 표시판 기준으로 입력]</em></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>
