@@ -588,21 +588,19 @@ h1, h2, h3, h4, p { margin: 0; }
 
 .process {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
-  counter-reset: step;
 }
 .process__step {
   position: relative; padding: 32px 28px;
   border: 1px solid rgba(250,248,245,.14);
   margin-left: -1px;
 }
-.process__step::before {
-  counter-increment: step;
-  content: "第 " counter(step) " 工程";
+.process__num {
   display: block;
-  font-family: var(--f-accent); font-size: 14px; letter-spacing: .14em;
+  font-family: var(--f-accent);
+  font-size: 44px; line-height: 1;
   color: var(--c-gold-soft);
 }
-.process__title { margin-top: 18px; font-size: 20px; font-weight: normal; }
+.process__title { margin-top: 24px; font-size: 20px; font-weight: normal; }
 .process__text { margin-top: 10px; font-size: 14px; color: rgba(250,248,245,.72); }
 
 /* --------------------------------------------------------------------------
