@@ -181,7 +181,7 @@
           '<div><p class="footer__title">STORES</p><ul class="footer__links">' +
             '<li><a href="contact.html#store-city-hall">시청 본점</a></li>' +
             '<li><a href="contact.html#store-yeouido">여의도 TP타워점</a></li>' +
-            '<li><a href="contact.html#store-incheon">인천롯데백화점점</a></li>' +
+            '<li><a href="contact.html#store-incheon">롯데 백화점 인천점</a></li>' +
             '<li><a href="contact.html#store-anseong">안성점</a></li>' +
           '</ul></div>' +
         '</div>' +
@@ -247,65 +247,6 @@
       if (img.complete && img.naturalWidth === 0) markEmpty();
       img.addEventListener('error', markEmpty);
     });
-  }
-
-  /* ------------------------------------------------------------------------
-     7. 메뉴 카테고리 필터 (menu.html)
-     ------------------------------------------------------------------------ */
-  function initMenuFilter() {
-    var tabs = $$('.filter-tab');
-    var cards = $$('.menu-card[data-category]');
-    var status = $('#filter-status');
-    if (!tabs.length || !cards.length) return;
-
-    // 탭별 개수 표시
-    tabs.forEach(function (tab) {
-      var f = tab.getAttribute('data-filter');
-      var n = f === 'all' ? cards.length : cards.filter(function (c) {
-        return c.getAttribute('data-category').split(' ').indexOf(f) > -1;
-      }).length;
-      var count = document.createElement('span');
-      count.className = 'count';
-      count.textContent = n;
-      tab.appendChild(count);
-    });
-
-    function apply(filter, label) {
-      var shown = 0;
-      cards.forEach(function (card) {
-        var cats = card.getAttribute('data-category').split(' ');
-        var match = filter === 'all' || cats.indexOf(filter) > -1;
-        card.classList.toggle('is-hidden', !match);
-        if (match) { shown++; card.classList.add('is-visible'); }
-      });
-      if (status) status.textContent = label + ' 메뉴 ' + shown + '종';
-    }
-
-    tabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        tabs.forEach(function (t) { t.setAttribute('aria-selected', 'false'); t.tabIndex = -1; });
-        tab.setAttribute('aria-selected', 'true');
-        tab.tabIndex = 0;
-        var f = tab.getAttribute('data-filter');
-        apply(f, tab.firstChild.textContent.trim());
-        if (history.replaceState) history.replaceState(null, '', f === 'all' ? location.pathname : '#' + f);
-      });
-      // 좌우 방향키 이동
-      tab.addEventListener('keydown', function (e) {
-        var i = tabs.indexOf(tab);
-        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-          e.preventDefault();
-          var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
-          next.focus();
-          next.click();
-        }
-      });
-    });
-
-    // URL 해시로 초기 탭 선택 (예: menu.html#cold)
-    var hash = location.hash.replace('#', '');
-    var initial = tabs.filter(function (t) { return t.getAttribute('data-filter') === hash; })[0] || tabs[0];
-    initial.click();
   }
 
   /* ------------------------------------------------------------------------
@@ -587,7 +528,6 @@
     renderFooter();
     initToTop();
     initImageFallback();
-    initMenuFilter();
     initVoiceForm();
     initPromoPopup();
     initReveal();
