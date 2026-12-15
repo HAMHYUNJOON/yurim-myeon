@@ -457,7 +457,6 @@ h1, h2, h3, h4, p { margin: 0; }
   font-family: var(--f-accent);
   font-size: 13px; line-height: 1.25;
 }
-.emblem__year { display: block; font-family: var(--f-accent); font-size: 14px; color: var(--c-gold); letter-spacing: .08em; }
 .emblem__name { display: block; font-size: 18px; margin-top: 2px; }
 .emblem__note { display: block; font-size: 13px; color: var(--c-ink-soft); margin-top: 2px; }
 
@@ -465,13 +464,13 @@ h1, h2, h3, h4, p { margin: 0; }
    9. 브랜드 철학
    -------------------------------------------------------------------------- */
 .philosophy {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
   border-top: 1px solid var(--c-line-strong);
 }
 .philosophy__item {
-  padding: 44px 36px 8px 0;
+  padding: 44px 28px 8px 0;
 }
-.philosophy__item + .philosophy__item { padding-left: 36px; border-left: 1px solid var(--c-line); }
+.philosophy__item + .philosophy__item { padding-left: 28px; border-left: 1px solid var(--c-line); }
 .philosophy__num {
   font-family: var(--f-accent);
   font-size: 44px; line-height: 1;
@@ -860,6 +859,8 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   font-size: 13px; line-height: 1.7; color: var(--c-ink-soft);
   background: rgba(62,44,32,.04); border: 1px solid var(--c-line);
 }
+.form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form__status { margin-top: 24px; font-size: 14px; color: #b3261e; }
 .form__actions { margin-top: 32px; display: flex; justify-content: flex-end; gap: 10px; }
 
 /* --------------------------------------------------------------------------
