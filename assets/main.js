@@ -5,7 +5,7 @@
    - 스크롤 애니메이션 (IntersectionObserver)
    - 이미지 대체(onerror) 처리
    - 메뉴 카테고리 필터
-   - 고객소리함 유효성 검사 + 확인 모달
+   - 창업문의 폼 유효성 검사 + 확인 모달
    ========================================================================== */
 (function () {
   'use strict';
@@ -24,7 +24,8 @@
       { href: 'index.html',   label: '홈',        en: 'HOME' },
       { href: 'about.html',   label: '브랜드 스토리', en: 'STORY' },
       { href: 'menu.html',    label: '메뉴 안내',   en: 'MENU' },
-      { href: 'contact.html', label: '매장 · 고객소리함', en: 'CONTACT' }
+      { href: 'contact.html', label: '매장', en: 'STORES' },
+      { href: 'franchise.html', label: '창업문의', en: 'FRANCHISE' }
     ],
     company: {
       name: '주식회사 유림면',
@@ -33,7 +34,7 @@
       address: '서울 중구 서소문로 139-1',
       tel: '1522-2205'
     },
-    // 고객소리함 전송 주소. 비워 두면 브라우저에 임시 저장 후 확인 모달만 표시합니다.
+    // 창업문의 폼 전송 주소. 비워 두면 브라우저에 임시 저장 후 확인 모달만 표시합니다.
     // 예: 'https://formspree.io/f/xxxxxxx' 또는 자체 API 주소
     formEndpoint: ''
   };
@@ -309,7 +310,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. 고객소리함 (contact.html)
+     8. 창업문의 폼 (franchise.html)
      ------------------------------------------------------------------------ */
   function initVoiceForm() {
     var form = $('#voc-form');
@@ -388,6 +389,12 @@
         return $('#agree', form).checked ? '' : '개인정보 수집·이용에 동의해 주세요.';
       }
     };
+
+    // 폼에 있는 항목만 검사
+    Object.keys(rules).forEach(function (name) {
+      var el = form.elements[name];
+      if (!el || (el.length === 0 && !el.tagName)) delete rules[name];
+    });
 
     function fieldOf(name) {
       var input = form.elements[name];
@@ -468,6 +475,8 @@
       }, 0);
     });
 
+    var submitLabel = $('button[type="submit"]', form).innerHTML;
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var ok = true;
@@ -487,16 +496,17 @@
       }
 
       var storeSel = form.elements.store;
+      var typeSel = $('input[name="type"]:checked', form);
       var data = {
         receipt: makeReceipt(),
-        store: storeSel.options[storeSel.selectedIndex].text,
-        visitDate: form.elements.visitDate.value,
         name: form.elements.name.value.trim(),
         phone: form.elements.phone.value,
-        type: $('input[name="type"]:checked', form).value,
         message: form.elements.message.value.trim(),
         submittedAt: new Date().toISOString()
       };
+      if (storeSel) data.store = storeSel.options[storeSel.selectedIndex].text;
+      if (form.elements.visitDate) data.visitDate = form.elements.visitDate.value;
+      if (typeSel) data.type = typeSel.value;
 
       var submitBtn = $('button[type="submit"]', form);
       submitBtn.disabled = true;
@@ -504,7 +514,7 @@
 
       var done = function (success) {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = '소리 접수하기 <span class="arrow" aria-hidden="true">&rarr;</span>';
+        submitBtn.innerHTML = submitLabel;
         if (!success) {
           alert('접수 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.');
           return;
@@ -517,7 +527,7 @@
           ['연락처', data.phone],
           ['문의 유형', data.type],
           ['내용', data.message.length > 120 ? data.message.slice(0, 120) + '…' : data.message]
-        ];
+        ].filter(function (r) { return r[1] !== undefined; });
         summary.innerHTML = rows.map(function (r) {
           return '<div><dt>' + r[0] + '</dt><dd>' + escapeHTML(r[1]) + '</dd></div>';
         }).join('');
@@ -536,7 +546,7 @@
       } else {
         // 서버 연동 전: 브라우저에 임시 보관 (개발·시연용)
         try {
-          var key = 'yurim_voc';
+          var key = form.getAttribute('data-storage') || 'yurim_voc';
           var list = JSON.parse(localStorage.getItem(key) || '[]');
           list.push(data);
           localStorage.setItem(key, JSON.stringify(list));
