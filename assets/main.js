@@ -531,6 +531,55 @@
   }
 
   /* ------------------------------------------------------------------------
+     9. 홈 창업문의 팝업 (index.html)
+     ------------------------------------------------------------------------ */
+  function initPromoPopup() {
+    var modal = $('#promo-modal');
+    if (!modal) return;
+    var KEY = 'yurim_promo_hide_until';
+    try {
+      if (Number(localStorage.getItem(KEY) || 0) > Date.now()) return;
+    } catch (e) { /* 저장소 사용 불가 시 그냥 표시 */ }
+
+    var lastFocus = null;
+    function onKey(e) {
+      if (e.key === 'Escape') hide();
+      if (e.key === 'Tab') { // 포커스 가두기
+        var f = $$('a[href], button', modal);
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    }
+    function show() {
+      lastFocus = document.activeElement;
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('is-locked');
+      document.addEventListener('keydown', onKey);
+      var cta = $('a.btn', modal);
+      if (cta) cta.focus();
+    }
+    function hide() {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('is-locked');
+      document.removeEventListener('keydown', onKey);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    $$('[data-promo-close]', modal).forEach(function (b) { b.addEventListener('click', hide); });
+    $('[data-promo-today]', modal).addEventListener('click', function () {
+      var end = new Date();
+      end.setHours(23, 59, 59, 999); // 오늘 자정까지
+      try { localStorage.setItem(KEY, String(end.getTime())); } catch (e) { /* 무시 */ }
+      hide();
+    });
+    modal.addEventListener('click', function (e) { if (e.target === modal) hide(); });
+
+    setTimeout(show, 1000);
+  }
+
+  /* ------------------------------------------------------------------------
      실행
      ------------------------------------------------------------------------ */
   function init() {
@@ -540,6 +589,7 @@
     initImageFallback();
     initMenuFilter();
     initVoiceForm();
+    initPromoPopup();
     initReveal();
   }
 

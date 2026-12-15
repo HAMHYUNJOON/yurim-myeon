@@ -897,6 +897,36 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .modal__summary dd { margin: 0; white-space: pre-wrap; word-break: break-all; }
 .modal__actions { margin-top: 28px; display: flex; justify-content: center; gap: 10px; }
 
+/* 홈 창업문의 팝업 */
+.promo .modal__panel { position: relative; max-width: 480px; }
+.promo__eyebrow { margin-top: 18px; text-align: center; font-family: var(--f-accent); font-size: 13px; letter-spacing: .3em; color: var(--c-gold); }
+.promo .modal__title { margin-top: 8px; font-size: 26px; line-height: 1.45; }
+.promo .modal__text { line-height: 1.7; }
+.promo__close {
+  position: absolute; top: 12px; right: 12px;
+  width: 40px; height: 40px; border: 0; background: transparent; cursor: pointer;
+}
+.promo__close span {
+  position: absolute; left: 10px; top: 19px; width: 20px; height: 1.5px; background: var(--c-ink-soft);
+}
+.promo__close span:first-child { transform: rotate(45deg); }
+.promo__close span:last-child { transform: rotate(-45deg); }
+.promo__foot {
+  margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--c-line);
+  display: flex; justify-content: space-between; gap: 10px;
+}
+.promo__foot button {
+  border: 0; background: transparent; cursor: pointer; padding: 6px 2px;
+  font: inherit; font-size: 13px; color: var(--c-ink-soft);
+}
+.promo__foot button:hover { color: var(--c-brown); }
+@media (max-width: 560px) {
+  .promo .modal__title { font-size: 21px; }
+  .promo .modal__text { font-size: 14px; }
+  .promo .modal__text br { display: none; }
+  .promo .modal__actions .btn { width: 100%; justify-content: center; }
+}
+
 /* --------------------------------------------------------------------------
    19. CTA 배너 & 푸터
    -------------------------------------------------------------------------- */
