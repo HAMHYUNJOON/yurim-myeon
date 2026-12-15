@@ -859,6 +859,8 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   font-size: 13px; line-height: 1.7; color: var(--c-ink-soft);
   background: rgba(62,44,32,.04); border: 1px solid var(--c-line);
 }
+.form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form__status { margin-top: 24px; font-size: 14px; color: #b3261e; }
 .form__actions { margin-top: 32px; display: flex; justify-content: flex-end; gap: 10px; }
 
 /* --------------------------------------------------------------------------

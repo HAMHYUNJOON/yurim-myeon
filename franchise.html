@@ -35,12 +35,17 @@
           <ul>
             <li>성함과 연락처를 정확히 적어 주세요.</li>
             <li>희망 지역, 창업 시기 등 궁금하신 점을 자유롭게 적어 주세요.</li>
-            <li>접수 후 접수번호를 확인하실 수 있습니다.</li>
+            <li>보내기가 끝나면 접수 완료 안내가 나옵니다.</li>
           </ul>
         </aside>
 
-        <form class="form reveal" id="voc-form" data-storage="yurim_franchise" novalidate style="--delay:.15s" aria-describedby="voc-required-note">
+        <form class="form reveal" id="voc-form" novalidate style="--delay:.15s" aria-describedby="voc-required-note">
           <p id="voc-required-note" style="font-size:13px;color:var(--c-ink-soft);margin-bottom:24px"><span style="color:var(--c-gold)">*</span> 표시는 필수 입력 항목입니다.</p>
+
+          <div class="form__trap" aria-hidden="true">
+            <label for="website">웹사이트(비워 두세요)</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
 
           <div class="form__grid">
             <div class="field">
@@ -77,6 +82,8 @@
             </div>
           </div>
 
+          <p class="form__status" id="voc-status" role="alert" hidden></p>
+
           <div class="form__actions">
             <button type="reset" class="btn btn--ghost">다시 쓰기</button>
             <button type="submit" class="btn">문의하기 <span class="arrow" aria-hidden="true">&rarr;</span></button>
@@ -89,9 +96,8 @@
     <div class="modal" id="voc-modal" role="dialog" aria-modal="true" aria-labelledby="voc-modal-title" aria-hidden="true">
       <div class="modal__panel">
         <div class="modal__seal" aria-hidden="true">謝</div>
-        <h2 class="modal__title" id="voc-modal-title">문의해 주셔서 감사합니다</h2>
-        <p class="modal__text">접수번호 <strong id="voc-receipt" style="color:var(--c-gold);font-weight:normal"></strong><br>본사 창업 담당자가 확인 후 남겨 주신 연락처로 연락드리겠습니다.</p>
-        <dl class="modal__summary" id="voc-summary"></dl>
+        <h2 class="modal__title" id="voc-modal-title">문의가 접수되었습니다</h2>
+        <p class="modal__text">문의해 주셔서 감사합니다.<br>본사 창업 담당자가 확인 후 남겨 주신 연락처로 연락드리겠습니다.</p>
         <div class="modal__actions">
           <button type="button" class="btn" data-close>확인</button>
         </div>

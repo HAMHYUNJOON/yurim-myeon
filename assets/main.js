@@ -34,9 +34,8 @@
       address: '서울 중구 서소문로 139-1',
       tel: '1522-2205'
     },
-    // 창업문의 폼 전송 주소. 비워 두면 브라우저에 임시 저장 후 확인 모달만 표시합니다.
-    // 예: 'https://formspree.io/f/xxxxxxx' 또는 자체 API 주소
-    formEndpoint: ''
+    // 창업문의 폼 전송 주소 (구글 Apps Script 웹 앱 → 구글 시트 '문의' 탭)
+    formEndpoint: 'https://script.google.com/macros/s/AKfycbxEPjqbZd3_aF8lapSoI6izmY1EPFkyVJr3NFO9nd8Z9l-ZDDkLdLz4Ao2Xsmfkt5Kv/exec'
   };
 
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
@@ -317,8 +316,6 @@
     if (!form) return;
 
     var modal = $('#voc-modal');
-    var summary = $('#voc-summary');
-    var receiptEl = $('#voc-receipt');
     var lastFocus = null;
 
     // 방문일: 오늘 이후 선택 불가
@@ -458,16 +455,17 @@
       }
     });
 
-    function makeReceipt() {
-      var d = new Date();
-      var pad = function (n) { return String(n).padStart(2, '0'); };
-      return 'YR-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' +
-        String(Math.floor(Math.random() * 9000) + 1000);
+    var statusEl = $('#voc-status');
+    function setStatus(msg) {
+      if (!statusEl) return;
+      statusEl.textContent = msg;
+      statusEl.hidden = !msg;
     }
 
     form.addEventListener('reset', function () {
       setTimeout(function () {
         if (counter) counter.textContent = '0 / ' + MAX + '자';
+        setStatus('');
         $$('.field', form).forEach(function (f) {
           f.classList.remove('has-error');
           var err = $('.field__error', f); if (err) err.textContent = '';
@@ -495,64 +493,40 @@
         return;
       }
 
-      var storeSel = form.elements.store;
-      var typeSel = $('input[name="type"]:checked', form);
-      var data = {
-        receipt: makeReceipt(),
-        name: form.elements.name.value.trim(),
-        phone: form.elements.phone.value,
-        message: form.elements.message.value.trim(),
-        submittedAt: new Date().toISOString()
-      };
-      if (storeSel) data.store = storeSel.options[storeSel.selectedIndex].text;
-      if (form.elements.visitDate) data.visitDate = form.elements.visitDate.value;
-      if (typeSel) data.type = typeSel.value;
-
+      setStatus('');
       var submitBtn = $('button[type="submit"]', form);
       submitBtn.disabled = true;
-      submitBtn.textContent = '접수 중…';
+      submitBtn.textContent = '보내는 중…';
 
       var done = function (success) {
         submitBtn.disabled = false;
         submitBtn.innerHTML = submitLabel;
         if (!success) {
-          alert('접수 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.');
+          setStatus('문의를 보내지 못했습니다. 인터넷 연결을 확인하신 뒤 잠시 후 다시 시도해 주세요.');
           return;
         }
-        receiptEl.textContent = data.receipt;
-        var rows = [
-          ['방문 매장', data.store],
-          ['방문일', data.visitDate],
-          ['성함', data.name],
-          ['연락처', data.phone],
-          ['문의 유형', data.type],
-          ['내용', data.message.length > 120 ? data.message.slice(0, 120) + '…' : data.message]
-        ].filter(function (r) { return r[1] !== undefined; });
-        summary.innerHTML = rows.map(function (r) {
-          return '<div><dt>' + r[0] + '</dt><dd>' + escapeHTML(r[1]) + '</dd></div>';
-        }).join('');
         openModal();
         form.reset();
-        if (message && counter) counter.textContent = '0 / ' + MAX + '자';
-        $$('.field', form).forEach(function (f) { f.classList.remove('has-error'); });
       };
 
-      if (SITE.formEndpoint) {
-        fetch(SITE.formEndpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(data)
-        }).then(function (res) { done(res.ok); }).catch(function () { done(false); });
-      } else {
-        // 서버 연동 전: 브라우저에 임시 보관 (개발·시연용)
-        try {
-          var key = form.getAttribute('data-storage') || 'yurim_voc';
-          var list = JSON.parse(localStorage.getItem(key) || '[]');
-          list.push(data);
-          localStorage.setItem(key, JSON.stringify(list));
-        } catch (err) { /* 저장소 사용 불가 시 무시 */ }
-        setTimeout(function () { done(true); }, 500);
-      }
+      // 숨김 칸(website)이 채워져 있으면 자동 입력 프로그램으로 보고 보내지 않습니다.
+      var trap = form.elements.website;
+      if (trap && trap.value) { done(true); return; }
+
+      if (!SITE.formEndpoint) { done(false); return; }
+
+      var body = new URLSearchParams();
+      body.append('name', form.elements.name.value.trim());
+      body.append('phone', form.elements.phone.value);
+      body.append('message', form.elements.message.value.trim());
+      body.append('agree', form.elements.agree.checked ? 'Y' : '');
+      body.append('website', trap ? trap.value : '');
+
+      // 구글 Apps Script는 다른 주소에서 응답 내용을 읽을 수 없어(no-cors),
+      // 요청이 전달되면 성공, 네트워크 오류가 나면 실패로 처리합니다.
+      fetch(SITE.formEndpoint, { method: 'POST', mode: 'no-cors', body: body })
+        .then(function () { done(true); })
+        .catch(function () { done(false); });
     });
   }
 
