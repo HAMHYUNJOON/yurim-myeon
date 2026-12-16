@@ -542,8 +542,6 @@ h1, h2, h3, h4, p { margin: 0; }
   grid-template-columns: repeat(2, calc((100% - 2 * clamp(20px, 3vw, 36px)) / 3));
   justify-content: center;
 }
-.menu-card__kit { margin-top: 12px; font-size: 13px; line-height: 1.6; color: var(--c-ink-soft); word-break: keep-all; }
-.menu-card__kit span { margin-right: 8px; color: var(--c-gold); letter-spacing: .1em; }
 /* 밀키트 구매처 + QR */
 .hmr-buy {
   display: flex; align-items: center; justify-content: space-between; gap: 32px;
