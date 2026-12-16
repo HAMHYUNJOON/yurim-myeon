@@ -629,11 +629,11 @@ h1, h2, h3, h4, p { margin: 0; }
 .store-card__actions .btn { min-height: 42px; padding: 0 18px; font-size: 13px; }
 
 .store-mini {
-  padding: 26px 24px;
+  padding: 26px 22px;
   border-top: 2px solid var(--c-brown);
   background: var(--c-paper);
 }
-.store-mini__name { font-size: 19px; font-weight: normal; word-break: keep-all; }
+.store-mini__name { font-size: clamp(15px, 1.42vw, 17px); font-weight: normal; letter-spacing: -.01em; word-break: keep-all; }
 .store-mini__addr { margin-top: 8px; font-size: 14px; color: var(--c-ink-soft); }
 .store-mini__tag { font-family: var(--f-accent); font-size: 13px; color: var(--c-gold); letter-spacing: .12em; }
 
@@ -970,6 +970,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   .awards-row { grid-template-columns: repeat(2, 1fr); }
   .menu-grid--4 { grid-template-columns: repeat(2, 1fr); }
   .store-grid--compact { grid-template-columns: repeat(2, 1fr); }
+  .store-mini__name { font-size: 18px; }
   .process { grid-template-columns: repeat(2, 1fr); }
   .process__step { margin-top: -1px; }
 }
