@@ -542,6 +542,28 @@ h1, h2, h3, h4, p { margin: 0; }
   grid-template-columns: repeat(2, calc((100% - 2 * clamp(20px, 3vw, 36px)) / 3));
   justify-content: center;
 }
+/* HMR 카드: 패키지 사진을 꽉 채워 보여 줌 */
+.menu-card--photo .img-slot img { object-fit: cover; padding: 0; }
+.menu-card__kit { margin-top: 12px; font-size: 13px; line-height: 1.6; color: var(--c-ink-soft); word-break: keep-all; }
+.menu-card__kit span { margin-right: 8px; color: var(--c-gold); letter-spacing: .1em; }
+/* 밀키트 구매처 + QR */
+.hmr-buy {
+  display: flex; align-items: center; justify-content: space-between; gap: 32px;
+  width: calc((100% - 2 * clamp(20px, 3vw, 36px)) / 3 * 2 + clamp(20px, 3vw, 36px));
+  margin: clamp(28px, 3vw, 40px) auto 0;
+  padding: 28px 32px;
+  background: var(--c-paper);
+  border-top: 2px solid var(--c-brown);
+}
+.hmr-buy__label { font-family: var(--f-accent); font-size: 13px; letter-spacing: .14em; color: var(--c-gold); }
+.hmr-buy__title { margin-top: 6px; font-size: 21px; }
+.hmr-buy__list { margin: 16px 0 0; display: grid; gap: 8px; font-size: 14px; }
+.hmr-buy__list div { display: grid; grid-template-columns: 56px 1fr; gap: 12px; }
+.hmr-buy__list dt { color: var(--c-gold); letter-spacing: .1em; }
+.hmr-buy__list dd { margin: 0; color: var(--c-ink-soft); }
+.hmr-buy__qr { margin: 0; flex: none; text-align: center; }
+.hmr-buy__qr img { width: 132px; height: auto; padding: 8px; background: #fff; border: 1px solid var(--c-line); image-rendering: pixelated; }
+.hmr-buy__qr figcaption { margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--c-ink-soft); }
 /* 홈 대표 메뉴 5종: 줄이 남으면 가운데 정렬 */
 .menu-grid--5 {
   display: flex; flex-wrap: wrap; justify-content: center;
@@ -1000,6 +1022,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   .philosophy__item + .philosophy__item { border-top: 1px solid var(--c-line); }
 
   .menu-grid { grid-template-columns: repeat(2, 1fr); }
+  .hmr-buy { width: 100%; }
   .greeting { grid-template-columns: 1fr; }
   .greeting__visual { position: static; }
   .voc { grid-template-columns: 1fr; }
@@ -1023,6 +1046,8 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   body { font-size: 15px; }
   .menu-grid, .menu-grid--4, .store-grid, .store-grid--compact, .process { grid-template-columns: 1fr; }
   .form__grid { grid-template-columns: 1fr; }
+  .hmr-buy { flex-direction: column; align-items: flex-start; padding: 24px 20px; }
+  .hmr-buy__qr { align-self: center; }
   .form__actions .btn { flex: 1; }
   .footer__top { grid-template-columns: 1fr; }
   .emblems { margin-top: -48px; }
