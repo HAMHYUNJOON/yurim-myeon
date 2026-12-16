@@ -833,6 +833,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .timeline__stores li:first-child > span { border-top: 1px solid var(--c-line); }
 .timeline__stores-year { color: var(--c-gold); letter-spacing: .04em; }
 .timeline__stores-month { color: var(--c-brown); text-align: right; }
+.timeline__stores li > span:last-child { text-align: right; }
 .timeline__stores li > span:last-child::before { content: "·"; margin-right: 8px; color: var(--c-gold); }
 .timeline__content div + .timeline__place { margin-top: 22px; }
 .timeline__place {
