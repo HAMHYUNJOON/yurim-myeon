@@ -699,7 +699,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .breadcrumb li + li::before { content: "/"; margin-right: 10px; opacity: .6; }
 
 /* --------------------------------------------------------------------------
-   15. 대표이사 인삿말
+   15. 유림면 인삿말
    -------------------------------------------------------------------------- */
 .greeting {
   display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 7vw, 100px);
@@ -733,9 +733,9 @@ h1, h2, h3, h4, p { margin: 0; }
   font-size: 28px; letter-spacing: .2em;
 }
 .greeting__signature { display: block; width: 150px; height: auto; margin-left: 4px; }
-/* 대표이사 사진: 원본 비율(362×639) 그대로, 잘리지 않게 */
-.img-slot--ceo { aspect-ratio: 362 / 639; max-width: 420px; }
-.img-slot--ceo img { object-fit: contain; }
+/* 옛 매장 사진: 원본 비율(741×880), 흑백 + 불투명도 80% */
+.img-slot--store { aspect-ratio: 741 / 880; max-width: 460px; background: transparent; }
+.img-slot--store img { object-fit: contain; filter: grayscale(1); opacity: .8; }
 .greeting__seal {
   width: 52px; height: 52px; display: grid; place-items: center;
   border: 2px solid #A63A2C; color: #A63A2C; border-radius: 4px;
