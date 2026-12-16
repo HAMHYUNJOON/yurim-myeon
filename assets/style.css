@@ -733,9 +733,19 @@ h1, h2, h3, h4, p { margin: 0; }
   font-size: 28px; letter-spacing: .2em;
 }
 .greeting__signature { display: block; width: 150px; height: auto; margin-left: 4px; }
-/* 옛 매장 사진: 원본 비율(741×880), 흑백 + 불투명도 80% */
+/* 옛 매장 사진: 원본 비율(741×880), 흑백 + 불투명도 70%, 가장자리는 배경으로 번지듯 사라짐 */
 .img-slot--store { aspect-ratio: 741 / 880; max-width: 460px; background: transparent; }
-.img-slot--store img { object-fit: contain; filter: grayscale(1); opacity: .8; }
+.img-slot--store img {
+  object-fit: contain; filter: grayscale(1); opacity: .7;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
 .greeting__seal {
   width: 52px; height: 52px; display: grid; place-items: center;
   border: 2px solid #A63A2C; color: #A63A2C; border-radius: 4px;
