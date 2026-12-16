@@ -823,6 +823,18 @@ h1, h2, h3, h4, p { margin: 0; }
 .timeline__content { padding-top: 6px; }
 .timeline__content h3 { font-size: 22px; font-weight: normal; line-height: 1.5; }
 .timeline__content p { margin-top: 12px; font-size: 15px; color: var(--c-ink-soft); }
+/* 연혁 '현재': 매장 오픈 목록 (새 매장은 한 줄씩 추가) */
+.timeline__stores {
+  display: inline-grid; grid-template-columns: auto auto auto; column-gap: 14px;
+  margin-top: 18px; text-align: left; font-size: 15px; color: var(--c-ink-soft);
+}
+.timeline__stores li { display: contents; }
+.timeline__stores li > span { padding: 10px 0; border-bottom: 1px solid var(--c-line); }
+.timeline__stores li:first-child > span { border-top: 1px solid var(--c-line); }
+.timeline__stores-year { color: var(--c-gold); letter-spacing: .04em; }
+.timeline__stores-month { color: var(--c-brown); text-align: right; }
+.timeline__stores li > span:last-child::before { content: "·"; margin-right: 8px; color: var(--c-gold); }
+.timeline__content div + .timeline__place { margin-top: 22px; }
 .timeline__place {
   display: inline-block; margin-top: 14px;
   font-family: var(--f-accent); font-size: 14px; letter-spacing: .14em;
