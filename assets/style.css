@@ -404,10 +404,10 @@ h1, h2, h3, h4, p { margin: 0; }
   display: block; width: 100%; height: auto;
   opacity: 0.6;
   aspect-ratio: 5 / 7; object-fit: cover;
-  /* 가장자리 페더 (브랜드 스토리 옛 매장 사진과 같은 폭) */
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+  /* 가장자리 페더 (브랜드 스토리 사진의 절반 폭) */
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 4%, #000 96%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 3.5%, #000 96.5%, transparent 100%);
   -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 4%, #000 96%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 3.5%, #000 96.5%, transparent 100%);
   mask-composite: intersect;
 }
 .hero__photo.is-empty { display: none; }
