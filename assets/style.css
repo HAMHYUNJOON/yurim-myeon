@@ -542,8 +542,6 @@ h1, h2, h3, h4, p { margin: 0; }
   grid-template-columns: repeat(2, calc((100% - 2 * clamp(20px, 3vw, 36px)) / 3));
   justify-content: center;
 }
-/* HMR 카드: 패키지 사진을 꽉 채워 보여 줌 */
-.menu-card--photo .img-slot img { object-fit: cover; padding: 0; }
 .menu-card__kit { margin-top: 12px; font-size: 13px; line-height: 1.6; color: var(--c-ink-soft); word-break: keep-all; }
 .menu-card__kit span { margin-right: 8px; color: var(--c-gold); letter-spacing: .1em; }
 /* 밀키트 구매처 + QR */
