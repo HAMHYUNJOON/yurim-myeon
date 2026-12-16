@@ -39,7 +39,7 @@
       ceo: '김상춘',
       bizNo: '321-81-03451',
       address: '서울 중구 서소문로 139-1',
-      tel: '1522-2205'
+      tel: '02-2633-9136'
     },
     // 창업문의 폼 전송 주소 (구글 Apps Script 웹 앱 → 구글 시트 '문의' 탭)
     formEndpoint: 'https://script.google.com/macros/s/AKfycbxEPjqbZd3_aF8lapSoI6izmY1EPFkyVJr3NFO9nd8Z9l-ZDDkLdLz4Ao2Xsmfkt5Kv/exec'
