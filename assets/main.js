@@ -534,6 +534,52 @@
   }
 
   /* ------------------------------------------------------------------------
+     사진 슬라이드 ([data-slider]): 화살표, 점, 손가락으로 넘기기
+     ------------------------------------------------------------------------ */
+  function initSliders() {
+    $$('[data-slider]').forEach(function (el) {
+      var track = $('.slider__track', el);
+      var slides = $$('img', track);
+      if (slides.length < 2) return;
+      var i = 0;
+      function mk(cls, label, html) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = cls; b.setAttribute('aria-label', label);
+        if (html) b.innerHTML = html;
+        return b;
+      }
+      var prev = mk('slider__btn slider__btn--prev', '이전 사진', '&#8249;');
+      var next = mk('slider__btn slider__btn--next', '다음 사진', '&#8250;');
+      var dots = document.createElement('div');
+      dots.className = 'slider__dots';
+      var dotBtns = slides.map(function (_, n) {
+        var d = mk('slider__dot', (n + 1) + '번째 사진');
+        d.addEventListener('click', function () { go(n); });
+        dots.appendChild(d);
+        return d;
+      });
+      el.appendChild(prev); el.appendChild(next); el.appendChild(dots);
+      function go(n) {
+        i = (n + slides.length) % slides.length;
+        track.style.transform = 'translateX(' + (-100 * i) + '%)';
+        dotBtns.forEach(function (d, k) { d.classList.toggle('is-active', k === i); });
+        slides.forEach(function (s) { s.loading = 'eager'; });
+      }
+      prev.addEventListener('click', function () { go(i - 1); });
+      next.addEventListener('click', function () { go(i + 1); });
+      var x0 = null, y0 = 0;
+      el.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+      el.addEventListener('touchend', function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? i + 1 : i - 1);
+        x0 = null;
+      });
+      dotBtns[0].classList.add('is-active');
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      실행
      ------------------------------------------------------------------------ */
   function init() {
@@ -543,6 +589,7 @@
     initImageFallback();
     initVoiceForm();
     initPromoPopup();
+    initSliders();
     initReveal();
   }
 
