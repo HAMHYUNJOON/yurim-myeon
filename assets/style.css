@@ -620,7 +620,7 @@ h1, h2, h3, h4, p { margin: 0; }
   font-family: var(--f-accent); font-size: 13px; letter-spacing: .14em;
   color: var(--c-gold); border-bottom: 1px solid var(--c-gold);
 }
-.store-card__name { margin-top: 12px; font-size: 24px; font-weight: normal; }
+.store-card__name { margin-top: 12px; font-size: 24px; font-weight: normal; word-break: keep-all; }
 .store-card__info { margin-top: 18px; display: grid; gap: 10px; font-size: 14px; }
 .store-card__info div { display: grid; grid-template-columns: 70px 1fr; gap: 12px; }
 .store-card__info dt { color: var(--c-gold); letter-spacing: .1em; }
@@ -633,7 +633,7 @@ h1, h2, h3, h4, p { margin: 0; }
   border-top: 2px solid var(--c-brown);
   background: var(--c-paper);
 }
-.store-mini__name { font-size: 19px; font-weight: normal; }
+.store-mini__name { font-size: 19px; font-weight: normal; word-break: keep-all; }
 .store-mini__addr { margin-top: 8px; font-size: 14px; color: var(--c-ink-soft); }
 .store-mini__tag { font-family: var(--f-accent); font-size: 13px; color: var(--c-gold); letter-spacing: .12em; }
 

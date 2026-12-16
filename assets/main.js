@@ -179,10 +179,10 @@
             SITE.nav.map(function (n) { return '<li><a href="' + n.href + '">' + n.label + '</a></li>'; }).join('') +
           '</ul></div>' +
           '<div><p class="footer__title">STORES</p><ul class="footer__links">' +
-            '<li><a href="contact.html#store-city-hall">시청 본점</a></li>' +
-            '<li><a href="contact.html#store-yeouido">여의도 TP타워점</a></li>' +
-            '<li><a href="contact.html#store-incheon">롯데 백화점 인천점</a></li>' +
-            '<li><a href="contact.html#store-anseong">안성점</a></li>' +
+            '<li><a href="contact.html#store-city-hall">유림면 시청 본점</a></li>' +
+            '<li><a href="contact.html#store-yeouido">유림면 여의도 TP타워점</a></li>' +
+            '<li><a href="contact.html#store-incheon">유림면 롯데백화점 인천점</a></li>' +
+            '<li><a href="contact.html#store-anseong">유림면 안성점</a></li>' +
           '</ul></div>' +
         '</div>' +
         '<div class="footer__bottom">' +
