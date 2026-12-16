@@ -22,8 +22,15 @@
     since: 'Since 1960',
     nav: [
       { href: 'index.html',   label: '홈',        en: 'HOME' },
-      { href: 'about.html',   label: '브랜드 스토리', en: 'STORY' },
-      { href: 'menu.html',    label: '메뉴 안내',   en: 'MENU' },
+      { href: 'about.html',   label: '브랜드 스토리', en: 'STORY', sub: [
+        { href: 'about.html#greeting', label: '인삿말' },
+        { href: 'about.html#history',  label: '연혁' },
+        { href: 'about.html#awards',   label: '세월이 증명한 맛' }
+      ] },
+      { href: 'menu.html',    label: '메뉴 안내',   en: 'MENU', sub: [
+        { href: 'menu.html#all-menu', label: '전체 메뉴' },
+        { href: 'menu.html#hmr',      label: 'HMR 밀키트' }
+      ] },
       { href: 'contact.html', label: '매장', en: 'STORES' },
       { href: 'franchise.html', label: '창업문의', en: 'FRANCHISE' }
     ],
@@ -65,12 +72,18 @@
 
     var links = SITE.nav.map(function (item) {
       var current = item.href === page ? ' aria-current="page"' : '';
-      return '<li><a href="' + item.href + '"' + current + '>' + item.label + '</a></li>';
+      var sub = item.sub ? '<ul class="gnb__sub">' + item.sub.map(function (s) {
+        return '<li><a href="' + s.href + '">' + s.label + '</a></li>';
+      }).join('') + '</ul>' : '';
+      return '<li' + (item.sub ? ' class="has-sub"' : '') + '><a href="' + item.href + '"' + current + '>' + item.label + '</a>' + sub + '</li>';
     }).join('');
 
     var mobileLinks = SITE.nav.map(function (item) {
       var current = item.href === page ? ' aria-current="page"' : '';
-      return '<li><a href="' + item.href + '"' + current + '><small>' + item.en + '</small>' + item.label + '</a></li>';
+      var sub = item.sub ? '<ul class="mobile-nav__sub">' + item.sub.map(function (s) {
+        return '<li><a href="' + s.href + '">' + s.label + '</a></li>';
+      }).join('') + '</ul>' : '';
+      return '<li><a href="' + item.href + '"' + current + '><small>' + item.en + '</small>' + item.label + '</a>' + sub + '</li>';
     }).join('');
 
     var header = document.createElement('header');
@@ -179,10 +192,10 @@
             SITE.nav.map(function (n) { return '<li><a href="' + n.href + '">' + n.label + '</a></li>'; }).join('') +
           '</ul></div>' +
           '<div><p class="footer__title">STORES</p><ul class="footer__links">' +
-            '<li><a href="contact.html#store-city-hall">시청 본점</a></li>' +
-            '<li><a href="contact.html#store-yeouido">여의도 TP타워점</a></li>' +
-            '<li><a href="contact.html#store-incheon">롯데 백화점 인천점</a></li>' +
-            '<li><a href="contact.html#store-anseong">안성점</a></li>' +
+            '<li><a href="contact.html#store-city-hall">유림면 시청 본점</a></li>' +
+            '<li><a href="contact.html#store-yeouido">유림면 여의도 TP타워점</a></li>' +
+            '<li><a href="contact.html#store-incheon">유림면 롯데백화점 인천점</a></li>' +
+            '<li><a href="contact.html#store-anseong">유림면 안성점</a></li>' +
           '</ul></div>' +
         '</div>' +
         '<div class="footer__bottom">' +

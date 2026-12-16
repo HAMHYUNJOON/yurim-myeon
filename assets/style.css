@@ -246,6 +246,41 @@ h1, h2, h3, h4, p { margin: 0; }
 .gnb a[aria-current="page"]::after { transform: scaleX(1); }
 .gnb a[aria-current="page"] { color: var(--c-gold); }
 
+/* 상단 메뉴 하위 항목 (마우스를 올리면 펼쳐짐) */
+.gnb > li { position: relative; }
+.gnb__sub {
+  position: absolute; top: 100%; left: 50%;
+  min-width: 168px; padding: 14px 0 0;
+  transform: translate(-50%, 6px);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .3s var(--ease), transform .3s var(--ease), visibility 0s linear .3s;
+}
+.gnb__sub::before {
+  content: ""; position: absolute; inset: 14px 0 0 0; z-index: -1;
+  background: var(--c-paper); border: 1px solid var(--c-line); border-top: 2px solid var(--c-gold);
+  box-shadow: 0 10px 28px rgba(60, 40, 20, 0.12);
+}
+.gnb > li.has-sub:hover .gnb__sub,
+.gnb > li.has-sub:focus-within .gnb__sub {
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transform: translate(-50%, 0);
+  transition: opacity .3s var(--ease), transform .3s var(--ease), visibility 0s;
+}
+.gnb__sub li:first-child { padding-top: 10px; }
+.gnb__sub li:last-child { padding-bottom: 10px; }
+.gnb__sub a {
+  display: block; padding: 9px 22px; white-space: nowrap;
+  font-size: 14px; letter-spacing: .04em; color: var(--c-ink);
+  transition: color .25s var(--ease), background .25s var(--ease);
+}
+.gnb__sub a::before { content: "·"; margin-right: 8px; color: var(--c-gold); }
+.gnb__sub a::after { display: none; }
+.gnb__sub a:hover { color: var(--c-gold); background: var(--c-paper-deep); }
+
+/* 하위 항목으로 이동했을 때 고정 헤더에 제목이 가리지 않게 */
+.section[id] { scroll-margin-top: 16px; }
+.menu-hmr__head[id] { scroll-margin-top: calc(var(--header-h) + 32px); }
+
 .nav-toggle {
   display: none;
   width: 44px; height: 44px; padding: 0;
@@ -315,6 +350,10 @@ h1, h2, h3, h4, p { margin: 0; }
 }
 .mobile-nav a small { font-size: 10px; letter-spacing: .3em; color: var(--c-gold); min-width: 62px; }
 .mobile-nav a[aria-current="page"] { color: var(--c-gold); }
+.mobile-nav__sub { padding: 4px 0 10px 76px; border-bottom: 1px solid var(--c-line); }
+.mobile-nav .mobile-nav__sub a { padding: 9px 0; border-bottom: 0; font-size: 15px; color: var(--c-ink); opacity: .8; }
+.mobile-nav .mobile-nav__sub a::before { content: "·"; margin-right: 8px; color: var(--c-gold); }
+.mobile-nav li:has(> .mobile-nav__sub) > a { border-bottom: 0; }
 .mobile-nav__foot { margin-top: auto; padding-top: 32px; font-size: 13px; color: var(--c-ink); opacity: .6; line-height: 1.8; }
 
 
@@ -536,6 +575,32 @@ h1, h2, h3, h4, p { margin: 0; }
   gap: clamp(20px, 3vw, 36px);
 }
 .menu-grid--4 { grid-template-columns: repeat(4, 1fr); }
+/* 메뉴 페이지 HMR 2종: 위 메뉴 카드와 같은 너비로 가운데 정렬 */
+.menu-hmr__head { margin-top: clamp(64px, 8vw, 110px); }
+.menu-grid--hmr {
+  grid-template-columns: repeat(2, calc((100% - 2 * clamp(20px, 3vw, 36px)) / 3));
+  justify-content: center;
+}
+/* 밀키트 구매처 + QR */
+.hmr-buy {
+  display: flex; align-items: center; justify-content: space-between; gap: 32px;
+  width: calc((100% - 2 * clamp(20px, 3vw, 36px)) / 3 * 2 + clamp(20px, 3vw, 36px));
+  margin: clamp(28px, 3vw, 40px) auto 0;
+  padding: 28px 32px;
+  background: var(--c-paper);
+  border-top: 2px solid var(--c-brown);
+}
+.hmr-buy__label { font-family: var(--f-accent); font-size: 13px; letter-spacing: .14em; color: var(--c-gold); }
+.hmr-buy__title { margin-top: 6px; font-size: 21px; }
+.hmr-buy__list { margin: 16px 0 0; display: grid; gap: 8px; font-size: 14px; }
+.hmr-buy__list div { display: grid; grid-template-columns: 56px 1fr; gap: 12px; }
+.hmr-buy__list dt { color: var(--c-gold); letter-spacing: .1em; }
+.hmr-buy__list dd { margin: 0; color: var(--c-ink-soft); }
+.hmr-buy__list div { align-items: center; }
+.hmr-buy__link { min-height: 40px; padding: 0 18px; font-size: 13px; }
+.hmr-buy__qr { margin: 0; flex: none; text-align: center; }
+.hmr-buy__qr img { width: 132px; height: auto; padding: 8px; background: #fff; border: 1px solid var(--c-line); image-rendering: pixelated; }
+.hmr-buy__qr figcaption { margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--c-ink-soft); }
 /* 홈 대표 메뉴 5종: 줄이 남으면 가운데 정렬 */
 .menu-grid--5 {
   display: flex; flex-wrap: wrap; justify-content: center;
@@ -620,7 +685,7 @@ h1, h2, h3, h4, p { margin: 0; }
   font-family: var(--f-accent); font-size: 13px; letter-spacing: .14em;
   color: var(--c-gold); border-bottom: 1px solid var(--c-gold);
 }
-.store-card__name { margin-top: 12px; font-size: 24px; font-weight: normal; }
+.store-card__name { margin-top: 12px; font-size: 24px; font-weight: normal; word-break: keep-all; }
 .store-card__info { margin-top: 18px; display: grid; gap: 10px; font-size: 14px; }
 .store-card__info div { display: grid; grid-template-columns: 70px 1fr; gap: 12px; }
 .store-card__info dt { color: var(--c-gold); letter-spacing: .1em; }
@@ -629,11 +694,11 @@ h1, h2, h3, h4, p { margin: 0; }
 .store-card__actions .btn { min-height: 42px; padding: 0 18px; font-size: 13px; }
 
 .store-mini {
-  padding: 26px 24px;
+  padding: 26px 22px;
   border-top: 2px solid var(--c-brown);
   background: var(--c-paper);
 }
-.store-mini__name { font-size: 19px; font-weight: normal; }
+.store-mini__name { font-size: clamp(15px, 1.42vw, 17px); font-weight: normal; letter-spacing: -.01em; word-break: keep-all; }
 .store-mini__addr { margin-top: 8px; font-size: 14px; color: var(--c-ink-soft); }
 .store-mini__tag { font-family: var(--f-accent); font-size: 13px; color: var(--c-gold); letter-spacing: .12em; }
 
@@ -673,7 +738,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .breadcrumb li + li::before { content: "/"; margin-right: 10px; opacity: .6; }
 
 /* --------------------------------------------------------------------------
-   15. 대표이사 인삿말
+   15. 유림면 인삿말
    -------------------------------------------------------------------------- */
 .greeting {
   display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 7vw, 100px);
@@ -707,9 +772,19 @@ h1, h2, h3, h4, p { margin: 0; }
   font-size: 28px; letter-spacing: .2em;
 }
 .greeting__signature { display: block; width: 150px; height: auto; margin-left: 4px; }
-/* 대표이사 사진: 원본 비율(362×639) 그대로, 잘리지 않게 */
-.img-slot--ceo { aspect-ratio: 362 / 639; max-width: 420px; }
-.img-slot--ceo img { object-fit: contain; }
+/* 옛 매장 사진: 원본 비율(741×880), 흑백 + 불투명도 70%, 가장자리는 배경으로 번지듯 사라짐 */
+.img-slot--store { aspect-ratio: 741 / 880; max-width: 460px; background: transparent; }
+.img-slot--store img {
+  object-fit: contain; filter: grayscale(1); opacity: .7;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-composite: intersect;
+}
 .greeting__seal {
   width: 52px; height: 52px; display: grid; place-items: center;
   border: 2px solid #A63A2C; color: #A63A2C; border-radius: 4px;
@@ -970,6 +1045,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   .awards-row { grid-template-columns: repeat(2, 1fr); }
   .menu-grid--4 { grid-template-columns: repeat(2, 1fr); }
   .store-grid--compact { grid-template-columns: repeat(2, 1fr); }
+  .store-mini__name { font-size: 18px; }
   .process { grid-template-columns: repeat(2, 1fr); }
   .process__step { margin-top: -1px; }
 }
@@ -993,6 +1069,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   .philosophy__item + .philosophy__item { border-top: 1px solid var(--c-line); }
 
   .menu-grid { grid-template-columns: repeat(2, 1fr); }
+  .hmr-buy { width: 100%; }
   .greeting { grid-template-columns: 1fr; }
   .greeting__visual { position: static; }
   .voc { grid-template-columns: 1fr; }
@@ -1016,6 +1093,8 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   body { font-size: 15px; }
   .menu-grid, .menu-grid--4, .store-grid, .store-grid--compact, .process { grid-template-columns: 1fr; }
   .form__grid { grid-template-columns: 1fr; }
+  .hmr-buy { flex-direction: column; align-items: flex-start; padding: 24px 20px; }
+  .hmr-buy__qr { align-self: center; }
   .form__actions .btn { flex: 1; }
   .footer__top { grid-template-columns: 1fr; }
   .emblems { margin-top: -48px; }
