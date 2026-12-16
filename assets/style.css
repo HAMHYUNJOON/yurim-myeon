@@ -561,6 +561,8 @@ h1, h2, h3, h4, p { margin: 0; }
 .hmr-buy__list div { display: grid; grid-template-columns: 56px 1fr; gap: 12px; }
 .hmr-buy__list dt { color: var(--c-gold); letter-spacing: .1em; }
 .hmr-buy__list dd { margin: 0; color: var(--c-ink-soft); }
+.hmr-buy__list div { align-items: center; }
+.hmr-buy__link { min-height: 40px; padding: 0 18px; font-size: 13px; }
 .hmr-buy__qr { margin: 0; flex: none; text-align: center; }
 .hmr-buy__qr img { width: 132px; height: auto; padding: 8px; background: #fff; border: 1px solid var(--c-line); image-rendering: pixelated; }
 .hmr-buy__qr figcaption { margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--c-ink-soft); }
