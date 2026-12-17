@@ -36,8 +36,13 @@
 
         <div class="store-grid">
           <article class="store-card reveal" id="store-city-hall">
-            <div class="img-slot img-slot--wide" data-label="유림면 시청 본점">
-              <img src="assets/images/store-01.jpg" alt="유림면 시청 본점 전경" loading="lazy" onerror="this.parentNode.classList.add('is-empty')">
+            <!-- 사진 슬라이드: 사진을 더 넣으려면 slider__track 안에 <img> 한 줄 추가 -->
+            <div class="img-slot img-slot--wide slider" data-slider aria-roledescription="carousel" aria-label="유림면 시청 본점 매장 사진">
+              <div class="slider__track">
+                <img src="assets/images/store-cityhall-1.webp" alt="유림면 시청 본점 간판" loading="lazy">
+                <img src="assets/images/store-cityhall-2.webp" alt="유림면 시청 본점 매장 내부">
+                <img src="assets/images/store-cityhall-3.webp" alt="유림면 시청 본점 좌석">
+              </div>
             </div>
             <div class="store-card__body">
               <span class="store-card__badge">本店 · SINCE 1976</span>
