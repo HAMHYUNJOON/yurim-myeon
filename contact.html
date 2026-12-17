@@ -62,8 +62,14 @@
           </article>
 
           <article class="store-card reveal" style="--delay:.1s" id="store-yeouido">
-            <div class="img-slot img-slot--wide" data-label="유림면 여의도 TP타워점">
-              <img src="assets/images/store-02.jpg" alt="유림면 여의도 TP타워점" loading="lazy" onerror="this.parentNode.classList.add('is-empty')">
+            <!-- 사진 슬라이드: 사진을 더 넣으려면 slider__track 안에 <img> 한 줄 추가 -->
+            <div class="img-slot img-slot--wide slider" data-slider aria-roledescription="carousel" aria-label="유림면 여의도 TP타워점 매장 사진">
+              <div class="slider__track">
+                <img src="assets/images/store-yeouido-1.webp" alt="유림면 여의도 TP타워점 외관" loading="lazy" style="object-position: 50% 30%">
+                <img src="assets/images/store-yeouido-2.webp" alt="유림면 여의도 TP타워점 입구">
+                <img src="assets/images/store-yeouido-3.webp" alt="유림면 여의도 TP타워점 매장 내부">
+                <img src="assets/images/store-yeouido-4.webp" alt="유림면 여의도 TP타워점 좌석">
+              </div>
             </div>
             <div class="store-card__body">
               <span class="store-card__badge">汝矣島</span>
