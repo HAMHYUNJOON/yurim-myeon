@@ -353,7 +353,16 @@ h1, h2, h3, h4, p { margin: 0; }
 .mobile-nav__sub { padding: 4px 0 10px 76px; border-bottom: 1px solid var(--c-line); }
 .mobile-nav .mobile-nav__sub a { padding: 9px 0; border-bottom: 0; font-size: 15px; color: var(--c-ink); opacity: .8; }
 .mobile-nav .mobile-nav__sub a::before { content: "·"; margin-right: 8px; color: var(--c-gold); }
-.mobile-nav li:has(> .mobile-nav__sub) > a { border-bottom: 0; }
+/* mobile menu: sub items fold under their tab, open on tap */
+.mobile-nav li.has-sub > .mobile-nav__sub { display: none; }
+.mobile-nav li.has-sub.is-expanded > .mobile-nav__sub { display: flex; }
+.mobile-nav li.has-sub.is-expanded > a { border-bottom: 0; }
+.mobile-nav__caret {
+  margin-left: auto; align-self: center; width: 8px; height: 8px;
+  border-right: 1.5px solid var(--c-gold); border-bottom: 1.5px solid var(--c-gold);
+  transform: translateY(-3px) rotate(45deg); transition: transform .25s ease;
+}
+.mobile-nav li.is-expanded .mobile-nav__caret { transform: translateY(2px) rotate(-135deg); }
 .mobile-nav__foot { margin-top: auto; padding-top: 32px; font-size: 13px; color: var(--c-ink); opacity: .6; line-height: 1.8; }
 
 
