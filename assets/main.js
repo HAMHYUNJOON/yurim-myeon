@@ -83,6 +83,9 @@
       var sub = item.sub ? '<ul class="mobile-nav__sub">' + item.sub.map(function (s) {
         return '<li><a href="' + s.href + '">' + s.label + '</a></li>';
       }).join('') + '</ul>' : '';
+      if (item.sub) {
+        return '<li class="has-sub"><a class="mobile-nav__parent" href="' + item.href + '"' + current + ' aria-expanded="false" role="button"><small>' + item.en + '</small>' + item.label + '<span class="mobile-nav__caret" aria-hidden="true"></span></a>' + sub + '</li>';
+      }
       return '<li><a href="' + item.href + '"' + current + '><small>' + item.en + '</small>' + item.label + '</a>' + sub + '</li>';
     }).join('');
 
@@ -144,6 +147,16 @@
       setOpen(toggle.getAttribute('aria-expanded') !== 'true');
     });
     $$('a', mobile).forEach(function (a) {
+      if (a.classList.contains('mobile-nav__parent')) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          var li = a.parentNode;
+          var open = !li.classList.contains('is-expanded');
+          li.classList.toggle('is-expanded', open);
+          a.setAttribute('aria-expanded', String(open));
+        });
+        return;
+      }
       a.addEventListener('click', function () { setOpen(false); });
     });
     $$('[data-close]', mobile).forEach(function (el) {
