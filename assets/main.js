@@ -212,6 +212,7 @@
           '</ul></div>' +
         '</div>' +
         '<div class="footer__bottom">' +
+          '<div>' +
           '<p class="footer__biz">' +
             '<span>상호 : ' + escapeHTML(c.name) + '</span> ' +
             '<span>대표이사 : ' + escapeHTML(c.ceo) + '</span> ' +
@@ -219,6 +220,8 @@
             '<span>주소 : ' + escapeHTML(c.address) + '</span> ' +
             '<span>대표전화 : ' + escapeHTML(c.tel) + '</span>' +
           '</p>' +
+          '<p class="footer__privacy">이 사이트는 방문 통계(본 페이지, 유입 경로, 기기 종류)를 익명으로 집계하기 위해 쿠키 기반의 Google Analytics를 사용합니다.</p>' +
+          '</div>' +
           '<p>&copy; ' + year + ' YURIM-MYEON. All rights reserved.</p>' +
         '</div>' +
       '</div>';

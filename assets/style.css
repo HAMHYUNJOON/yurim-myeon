@@ -1064,6 +1064,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .footer__biz { line-height: 1.8; }
 .footer__biz span { white-space: nowrap; }
 .footer__biz span + span::before { content: "|"; margin: 0 10px; opacity: .5; }
+.footer__privacy { margin-top: 6px; line-height: 1.7; }
 
 .to-top {
   position: fixed; right: 20px; bottom: 20px; z-index: 90;
