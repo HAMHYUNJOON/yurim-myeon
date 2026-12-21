@@ -263,20 +263,43 @@
     </section>
 
     <!-- ============ 창업문의 안내 팝업 (홈 전용) ============ -->
-    <div class="modal promo" id="promo-modal" role="dialog" aria-modal="true" aria-labelledby="promo-title" aria-hidden="true">
-      <div class="modal__panel">
+    <div class="modal promo" id="promo-modal" role="dialog" aria-modal="true" aria-label="유림면 안내" aria-hidden="true">
+      <div class="promo__group">
+      <div class="modal__panel promo__panel" data-promo-panel="franchise" aria-labelledby="promo-title">
         <button type="button" class="promo__close" aria-label="팝업 닫기" data-promo-close><span></span><span></span></button>
         <img class="promo__logo" src="assets/images/brand/logo.svg" alt="유림면 since 1960" width="168" height="60">
         <p class="promo__eyebrow">FRANCHISE</p>
+        <div class="promo__center">
         <h2 class="modal__title" id="promo-title">60년 전통 유림면과<br>함께할 파트너를 찾습니다</h2>
-        <p class="modal__text">유림면과 함께할 분들을 기다립니다.<br>문의를 남겨 주시면 본사 담당자가 연락드리겠습니다.</p>
+        <p class="modal__text">문의를 남겨 주시면 본사 담당자가 연락드리겠습니다.</p>
         <div class="modal__actions">
           <a class="btn" href="franchise.html">창업문의 바로가기 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
         </div>
         <div class="promo__foot">
           <button type="button" data-promo-today>오늘 하루 보지 않기</button>
           <button type="button" data-promo-close>닫기</button>
         </div>
+      </div>
+
+      <!-- 매장 안내 팝업: 누르면 해당 매장 네이버 지도 (매장안내 페이지와 같은 링크) -->
+      <div class="modal__panel promo__panel" data-promo-panel="stores" aria-labelledby="promo-stores-title">
+        <button type="button" class="promo__close" aria-label="매장 팝업 닫기" data-promo-close><span></span><span></span></button>
+        <img class="promo__logo" src="assets/images/brand/logo.svg" alt="" aria-hidden="true" width="168" height="60">
+        <p class="promo__eyebrow">STORES</p>
+        <h2 class="modal__title" id="promo-stores-title">유림면 매장</h2>
+        <p class="modal__text">매장을 누르면 네이버 지도로 연결됩니다.</p>
+        <div class="promo-stores">
+          <a href="https://naver.me/GALRPbH9" target="_blank" rel="noopener" aria-label="유림면 시청 본점 네이버 지도 (새 창)"><span class="promo-stores__name">시청 본점</span></a>
+          <a href="https://naver.me/GDa2RPw4" target="_blank" rel="noopener" aria-label="유림면 여의도 TP타워점 네이버 지도 (새 창)"><span class="promo-stores__name">여의도 TP타워점</span></a>
+          <a href="https://naver.me/xB7T884Y" target="_blank" rel="noopener" aria-label="유림면 롯데백화점 인천점 네이버 지도 (새 창)"><span class="promo-stores__name">롯데백화점 인천점</span></a>
+          <a href="https://naver.me/GcAVA3N9" target="_blank" rel="noopener" aria-label="유림면 안성점 네이버 지도 (새 창)"><span class="promo-stores__name">안성점</span></a>
+        </div>
+        <div class="promo__foot">
+          <button type="button" data-promo-today>오늘 하루 보지 않기</button>
+          <button type="button" data-promo-close>닫기</button>
+        </div>
+      </div>
       </div>
     </div>
 
