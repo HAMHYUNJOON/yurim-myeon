@@ -506,16 +506,27 @@
   function initPromoPopup() {
     var modal = $('#promo-modal');
     if (!modal) return;
-    var KEY = 'yurim_promo_hide_until';
-    try {
-      if (Number(localStorage.getItem(KEY) || 0) > Date.now()) return;
-    } catch (e) { /* 저장소 사용 불가 시 그냥 표시 */ }
+    var group = $('.promo__group', modal);
+    // 팝업별 "오늘 하루 보지 않기" 저장 키 (창업문의는 예전 키 그대로)
+    var KEYS = { franchise: 'yurim_promo_hide_until', stores: 'yurim_stores_hide_until' };
+    var panels = $$('[data-promo-panel]', modal);
+    panels.forEach(function (p) {
+      var k = KEYS[p.getAttribute('data-promo-panel')];
+      try {
+        if (k && Number(localStorage.getItem(k) || 0) > Date.now()) p.hidden = true;
+      } catch (e) { /* 저장소 사용 불가 시 그냥 표시 */ }
+    });
+    function visible() { return panels.filter(function (p) { return !p.hidden; }); }
+    if (!visible().length) return;
 
     var lastFocus = null;
+    function focusables() {
+      return $$('a[href], button', modal).filter(function (el) { return !el.closest('[hidden]'); });
+    }
     function onKey(e) {
       if (e.key === 'Escape') hide();
       if (e.key === 'Tab') { // 포커스 가두기
-        var f = $$('a[href], button', modal);
+        var f = focusables();
         var first = f[0], last = f[f.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
@@ -527,7 +538,7 @@
       modal.setAttribute('aria-hidden', 'false');
       document.body.classList.add('is-locked');
       document.addEventListener('keydown', onKey);
-      var cta = $('a.btn', modal);
+      var cta = $('a.btn', visible()[0]) || focusables()[0];
       if (cta) cta.focus();
     }
     function hide() {
@@ -537,14 +548,24 @@
       document.removeEventListener('keydown', onKey);
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
-    $$('[data-promo-close]', modal).forEach(function (b) { b.addEventListener('click', hide); });
-    $('[data-promo-today]', modal).addEventListener('click', function () {
-      var end = new Date();
-      end.setHours(23, 59, 59, 999); // 오늘 자정까지
-      try { localStorage.setItem(KEY, String(end.getTime())); } catch (e) { /* 무시 */ }
-      hide();
+    function closePanel(p) {
+      p.hidden = true;
+      if (!visible().length) hide();
+      else { var f = focusables(); if (f[0]) f[0].focus(); }
+    }
+    panels.forEach(function (p) {
+      $$('[data-promo-close]', p).forEach(function (b) {
+        b.addEventListener('click', function () { closePanel(p); });
+      });
+      var today = $('[data-promo-today]', p);
+      if (today) today.addEventListener('click', function () {
+        var end = new Date();
+        end.setHours(23, 59, 59, 999); // 오늘 자정까지
+        try { localStorage.setItem(KEYS[p.getAttribute('data-promo-panel')], String(end.getTime())); } catch (e) { /* 무시 */ }
+        closePanel(p);
+      });
     });
-    modal.addEventListener('click', function (e) { if (e.target === modal) hide(); });
+    modal.addEventListener('click', function (e) { if (e.target === modal || e.target === group) hide(); });
 
     setTimeout(show, 1000);
   }

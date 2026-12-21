@@ -1027,11 +1027,42 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   font: inherit; font-size: 13px; color: var(--c-ink-soft);
 }
 .promo__foot button:hover { color: var(--c-brown); }
+/* 홈 팝업 2개 (창업문의 + 매장): PC 나란히, 좁은 화면 위아래 */
+.promo__group {
+  width: 100%; max-width: 1000px;
+  display: flex; justify-content: center; align-items: stretch; gap: 20px;
+}
+.promo__panel { flex: 1 1 0; display: flex; flex-direction: column; }
+.promo__panel[hidden] { display: none; }
+.promo__panel > .promo__foot { margin-top: auto; }
+.promo__panel > :nth-last-child(2) { margin-bottom: 28px; }
+.promo-stores {
+  margin-top: 22px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--c-line); border-left: 1px solid var(--c-line);
+}
+.promo-stores a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  min-height: 104px; padding: 16px 10px; text-align: center;
+  border-right: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line);
+  color: var(--c-ink); transition: background .25s var(--ease);
+}
+.promo-stores a:hover, .promo-stores a:focus-visible { background: var(--c-paper-deep); }
+.promo-stores__name { font-size: 18px; line-height: 1.35; word-break: keep-all; }
+.promo-stores__map { font-size: 12px; letter-spacing: .04em; color: var(--c-gold); }
+.promo-stores a:hover .promo-stores__map { color: var(--c-brown); }
+@media (max-width: 1040px) {
+  .promo.modal { place-items: start center; overflow-y: auto; }
+  .promo__group { flex-direction: column; align-items: center; }
+  .promo__panel { flex: none; width: 100%; max-height: none; overflow: visible; }
+}
 @media (max-width: 560px) {
   .promo .modal__title { font-size: 21px; }
   .promo .modal__text { font-size: 14px; }
   .promo .modal__text br { display: none; }
   .promo .modal__actions .btn { width: 100%; justify-content: center; }
+  .promo-stores a { min-height: 84px; padding: 12px 6px; }
+  .promo-stores__name { font-size: 16px; }
 }
 
 /* --------------------------------------------------------------------------
