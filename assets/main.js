@@ -23,7 +23,7 @@
     nav: [
       { href: 'index.html',   label: '홈',        en: 'HOME' },
       { href: 'about.html',   label: '브랜드 스토리', en: 'STORY', sub: [
-        { href: 'about.html#greeting', label: '인삿말' },
+        { href: 'about.html#greeting', label: '인사말' },
         { href: 'about.html#history',  label: '연혁' },
         { href: 'about.html#awards',   label: '세월이 증명한 맛' }
       ] },
