@@ -129,8 +129,14 @@
           </article>
 
           <article class="store-card reveal" style="--delay:.1s" id="store-anseong">
-            <div class="img-slot img-slot--wide" data-label="유림면 안성점">
-              <img src="assets/images/store-04.jpg" alt="유림면 안성점" loading="lazy" onerror="this.parentNode.classList.add('is-empty')">
+            <!-- 사진 슬라이드: 사진을 더 넣으려면 slider__track 안에 <img> 한 줄 추가 -->
+            <div class="img-slot img-slot--wide slider" data-slider aria-roledescription="carousel" aria-label="유림면 안성점 매장 사진">
+              <div class="slider__track">
+                <img src="assets/images/store-anseong-1.webp" alt="유림면 안성점 외관 정면" loading="lazy">
+                <img src="assets/images/store-anseong-2.webp" alt="유림면 안성점 외관 측면">
+                <img src="assets/images/store-anseong-3.webp" alt="유림면 안성점 매장 내부">
+                <img src="assets/images/store-anseong-4.webp" alt="유림면 안성점 주방과 좌석">
+              </div>
             </div>
             <div class="store-card__body">
               <span class="store-card__badge">安城</span>
