@@ -257,7 +257,7 @@
           '<li>개인정보 수집·이용에 동의하지 않을 수 있으며, 동의하지 않으면 창업문의를 접수할 수 없습니다.</li>' +
         '</ul>' +
         '<h3>3. 문의처</h3>' +
-        '<ul><li>개인정보 관련 문의: 대표전화 ' + escapeHTML(c.tel) + '</li></ul>' +
+        '<ul><li>개인정보 문의: (담당자 또는 부서, 전화번호 정하는 중)</li></ul>' +
         '<div class="privacy__actions"><button type="button" class="btn btn--ghost privacy__close">닫기</button></div>' +
       '</div>';
     document.body.appendChild(dlg);
