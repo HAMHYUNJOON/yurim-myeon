@@ -220,12 +220,64 @@
             '<span>주소 : ' + escapeHTML(c.address) + '</span> ' +
             '<span>대표전화 : ' + escapeHTML(c.tel) + '</span>' +
           '</p>' +
-          '<p class="footer__privacy">이 사이트는 방문 통계(본 페이지, 유입 경로, 기기 종류)를 익명으로 집계하기 위해 쿠키 기반의 Google Analytics를 사용합니다.</p>' +
+          '<p class="footer__privacy"><button type="button" class="footer__privacy-btn" aria-haspopup="dialog" aria-controls="privacy-dialog">개인정보처리방침</button></p>' +
           '</div>' +
           '<p>&copy; ' + year + ' YURIM-MYEON. All rights reserved.</p>' +
         '</div>' +
       '</div>';
     mount.replaceWith(footer);
+    initPrivacy(c);
+  }
+
+  /* 개인정보처리방침: 하단 버튼을 누르면 열리고, 닫기·Esc·바깥 누르기로 닫힘 */
+  function initPrivacy(c) {
+    var btn = $('.footer__privacy-btn');
+    if (!btn) return;
+    var dlg = document.createElement('dialog');
+    dlg.id = 'privacy-dialog';
+    dlg.className = 'privacy';
+    dlg.setAttribute('aria-labelledby', 'privacy-title');
+    dlg.innerHTML =
+      '<div class="privacy__inner">' +
+        '<h2 class="privacy__title" id="privacy-title" tabindex="-1">개인정보처리방침</h2>' +
+        '<p>' + escapeHTML(c.name) + '(이하 \'회사\')는 홈페이지 이용자의 개인정보를 다음과 같이 처리합니다.</p>' +
+        '<h3>1. 방문 통계 (Google Analytics)</h3>' +
+        '<ul>' +
+          '<li>방문 통계를 익명으로 집계하기 위해 Google의 Google Analytics를 사용합니다.</li>' +
+          '<li>수집 항목: 본 페이지, 유입 경로, 기기 종류 등 이용 기록. 성함·연락처처럼 개인을 바로 알아볼 수 있는 정보는 수집하지 않습니다.</li>' +
+          '<li>이 과정에서 쿠키(이용자 기기에 저장되는 작은 파일)가 사용되며, 수집된 정보는 Google이 처리합니다.</li>' +
+          '<li>쿠키 거부: 사용하시는 브라우저 설정에서 쿠키 저장을 거부하거나 삭제할 수 있습니다.</li>' +
+        '</ul>' +
+        '<h3>2. 창업문의</h3>' +
+        '<ul>' +
+          '<li>수집 항목: 성함, 연락처, 문의 내용</li>' +
+          '<li>이용 목적: 창업 문의 확인 및 상담 안내</li>' +
+          '<li>보유 기간: 문의 처리 완료 후 1년 보관 후 파기</li>' +
+          '<li>보관 방법: 접수된 문의는 회사가 관리하는 Google 스프레드시트에 저장됩니다.</li>' +
+          '<li>개인정보 수집·이용에 동의하지 않을 수 있으며, 동의하지 않으면 창업문의를 접수할 수 없습니다.</li>' +
+        '</ul>' +
+        '<h3>3. 문의처</h3>' +
+        '<ul><li>개인정보 관련 문의: 대표전화 ' + escapeHTML(c.tel) + '</li></ul>' +
+        '<div class="privacy__actions"><button type="button" class="btn btn--ghost privacy__close">닫기</button></div>' +
+      '</div>';
+    document.body.appendChild(dlg);
+    var supported = typeof dlg.showModal === 'function';
+    function open() {
+      if (supported) dlg.showModal(); else dlg.setAttribute('open', '');
+      document.documentElement.classList.add('privacy-open');
+      dlg.scrollTop = 0;
+      dlg.querySelector('.privacy__title').focus({ preventScroll: true });
+    }
+    function close() {
+      if (supported && dlg.open) dlg.close(); else dlg.removeAttribute('open');
+    }
+    dlg.addEventListener('close', function () {
+      document.documentElement.classList.remove('privacy-open');
+      btn.focus();
+    });
+    btn.addEventListener('click', open);
+    dlg.querySelector('.privacy__close').addEventListener('click', close);
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
   }
 
   /* ------------------------------------------------------------------------
