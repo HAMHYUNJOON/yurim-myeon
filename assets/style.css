@@ -1113,6 +1113,26 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .footer__biz span { white-space: nowrap; }
 .footer__biz span + span::before { content: "|"; margin: 0 10px; opacity: .5; }
 .footer__privacy { margin-top: 6px; line-height: 1.7; }
+.footer__privacy-btn {
+  padding: 0; border: 0; background: none; color: inherit; font: inherit;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.footer__privacy-btn:hover, .footer__privacy-btn:focus-visible { color: var(--c-paper); }
+.privacy {
+  width: min(640px, calc(100% - 32px)); max-height: min(80vh, 720px);
+  margin: auto; padding: 0; border: 0; border-radius: 4px;
+  background: var(--c-paper); color: var(--c-ink);
+  box-shadow: 0 24px 60px rgba(0,0,0,.25);
+}
+.privacy::backdrop { background: rgba(30,22,16,.55); }
+.privacy:not([open]) { display: none; }
+.privacy__inner { padding: clamp(24px, 5vw, 40px); font-size: 14px; line-height: 1.8; color: var(--c-ink-soft); }
+.privacy__title { outline: none; font-size: 22px; font-weight: normal; color: var(--c-ink); margin-bottom: 12px; }
+.privacy h3 { margin-top: 22px; margin-bottom: 6px; font-size: 16px; font-weight: normal; color: var(--c-ink); }
+.privacy ul { padding-left: 18px; list-style: disc; }
+.privacy li + li { margin-top: 4px; }
+.privacy__actions { margin-top: 28px; text-align: center; }
+html.privacy-open { overflow: hidden; }
 
 .to-top {
   position: fixed; right: 20px; bottom: 20px; z-index: 90;
